@@ -1,0 +1,356 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Cairo", system-ui, sans-serif; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #060b14;
+  overflow: hidden;
+}
+
+body { display: grid; place-items: center; }
+
+.reel {
+  width: min(100vw, calc(100dvh * 9 / 16));
+  height: min(100dvh, calc(100vw * 16 / 9));
+  background: linear-gradient(180deg, #0b192c 0%, #103747 58%, #142233 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 769px) and (min-height: 700px) {
+  .reel {
+    border-radius: 24px;
+    border: 2px solid rgba(94, 234, 212, 0.35);
+  }
+}
+
+.progress-track { height: 5px; background: rgba(255,255,255,0.14); width: 100%; flex-shrink: 0; }
+.progress-fill { height: 100%; width: 0%; background: #5eead4; transition: width 0.25s linear; }
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px 4px;
+  z-index: 10;
+  flex-shrink: 0;
+}
+.pill {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.timer-pill {
+  background: rgba(0,0,0,0.4);
+  color: #5eead4;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  direction: ltr;
+}
+
+/* بطاقة العملية */
+.math-card {
+  margin: 6px 14px 0;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1.5px solid rgba(94, 234, 212, 0.4);
+  border-radius: 18px;
+  padding: 10px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.45s ease;
+  z-index: 8;
+  flex-shrink: 0;
+}
+.math-card.show { opacity: 1; transform: translateY(0); }
+.math-title { color: #5eead4; font-size: 13px; font-weight: 800; }
+.math-eq { font-size: clamp(20px, 5.8vw, 28px); font-weight: 800; direction: ltr; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.choice {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  padding: 6px 4px;
+  font-size: 12px;
+  font-weight: 800;
+  direction: ltr;
+}
+.choice.highlight { background: #14b8a6; color: #042f2e; border-color: #5eead4; }
+
+/* العالم (مشهدين فوق بعض) */
+.world {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.stop-scene, .inside-scene {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.6s ease;
+}
+
+/* --- المشهد 1: المحطة --- */
+.stop-scene { opacity: 1; }
+.stop-scene.hide { opacity: 0; pointer-events: none; }
+
+.stop-sign {
+  position: absolute;
+  right: 12px;
+  top: 26%;
+  background: #0f766e;
+  border: 2px solid #5eead4;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  z-index: 3;
+}
+
+.skyline {
+  position: absolute;
+  bottom: 92px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  opacity: 0.25;
+}
+.b { background: #0f172a; border-radius: 6px 6px 0 0; }
+.b1 { width: 13%; height: 70px; }
+.b2 { width: 16%; height: 110px; }
+.b3 { width: 12%; height: 60px; }
+.b4 { width: 18%; height: 125px; }
+.b5 { width: 14%; height: 85px; }
+
+.road {
+  position: absolute;
+  left: 0; right: 0; bottom: 52px;
+  height: 44px;
+  background: #1f2937;
+  overflow: hidden;
+}
+.dashes {
+  position: absolute;
+  top: 20px; left: 0; width: 200%; height: 4px;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.4) 0 28px, transparent 28px 56px);
+}
+.dashes.run { animation: roadMove 0.65s linear infinite; }
+@keyframes roadMove { from { transform: translateX(0); } to { transform: translateX(-56px); } }
+
+.sidewalk {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 52px;
+  background: linear-gradient(180deg, #334155, #1e293b);
+  border-top: 2px solid rgba(255,255,255,0.14);
+}
+
+/* الطوبيس */
+.bus {
+  position: absolute;
+  left: 6%;
+  bottom: 72px;
+  width: min(64%, 290px);
+  transform: translateX(-380px);
+  transition: transform 2.8s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 4;
+}
+.bus.arrive { transform: translateX(0); }
+.bus.moving .wheel { transform-box: fill-box; transform-origin: center; animation: spin 0.55s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* الشخصيات فالمحطة */
+.actor {
+  position: absolute;
+  bottom: 24px;
+  width: 96px;
+  z-index: 6;
+  transition: transform 2.6s ease-in-out;
+}
+.friend-stop { right: 16%; }
+.marouan-stop { right: 42%; }
+
+.marouan-stop.to-bus { transform: translateX(-95px) translateY(-10px) scale(0.92); }
+.marouan-stop.back { transform: translateX(0) translateY(0) scale(1); }
+
+.marouan-stop.walking .leg-l { transform-origin: 78px 220px; animation: stepL 0.4s infinite alternate; }
+.marouan-stop.walking .leg-r { transform-origin: 120px 220px; animation: stepR 0.4s infinite alternate; }
+@keyframes stepL { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes stepR { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+
+.ticket-badge {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  background: #f59e0b;
+  color: #111827;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: transform 0.35s ease;
+}
+.ticket-badge.show { transform: translateX(-50%) scale(1); }
+
+/* --- المشهد 2: وسط الطوبيس --- */
+.inside-scene {
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 65%, #0f766e 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px 14px 20px;
+}
+.inside-scene.show { opacity: 1; pointer-events: auto; }
+
+.bus-windows {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.win {
+  height: 115px;
+  border-radius: 14px;
+  border: 3px solid #334155;
+  background: linear-gradient(90deg, #0ea5e9 0%, #0284c7 50%, #0ea5e9 100%);
+  background-size: 200% 100%;
+  animation: cityPass 2.2s linear infinite;
+  opacity: 0.55;
+}
+@keyframes cityPass { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+
+.inside-cast {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 20px;
+}
+.seat {
+  position: relative;
+  width: 116px;
+  display: flex;
+  justify-content: center;
+}
+.seat-back {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 82px;
+  background: #334155;
+  border-radius: 16px 16px 0 0;
+  border: 2px solid #475569;
+  z-index: 1;
+}
+.seated { width: 100%; position: relative; z-index: 2; transition: transform 0.3s ease; }
+.seated.speaking { transform: translateY(-6px) scale(1.04); }
+
+.money-note {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  background: #22c55e;
+  color: #052e16;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* الحوار */
+.dialogue {
+  padding: 8px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 10;
+  flex-shrink: 0;
+}
+.speaker-tag {
+  background: rgba(94, 234, 212, 0.2);
+  color: #5eead4;
+  padding: 2px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.bubble {
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: clamp(14px, 3.8vw, 18px);
+  line-height: 1.5;
+  padding: 11px 15px 13px;
+  border-radius: 18px;
+  width: 100%;
+  height: auto;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+.bubble.friend-mode { background: #ccfbf1; color: #042f2e; }
+
+/* بطاقة النهاية */
+.end-card {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #0b192c, #0f766e);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 25;
+}
+.end-card.show { opacity: 1; pointer-events: auto; }
+.end-badge { background: rgba(255,255,255,0.16); padding: 6px 16px; border-radius: 999px; font-weight: 700; }
+.end-card h2 { font-size: 32px; color: #5eead4; }
+.end-card p { font-size: 18px; line-height: 1.6; }
+.end-cta { background: #5eead4; color: #042f2e; padding: 10px 22px; border-radius: 14px; font-weight: 800; font-size: 17px; }
+
+/* التحكم */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(0,0,0,0.38);
+  z-index: 30;
+  flex-shrink: 0;
+}
+.controls.hidden { display: none; }
+.btn-group { display: flex; gap: 6px; }
+#step-label { font-size: 12px; color: #cbd5e1; font-weight: 700; }
+#replay, #hide-ui {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#replay { background: #14b8a6; color: #042f2e; }
+#hide-ui { background: rgba(255,255,255,0.16); color: #fff; }
