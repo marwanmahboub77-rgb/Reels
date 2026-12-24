@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>لغز الفلوس وسط الطوبيس - 60 ثانية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=10" />
+</head>
+<body>
+  <main class="reel" id="reel">
+    <!-- شريط التقدم -->
+    <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+
+    <!-- الهيدر -->
+    <header class="hud">
+      <span class="pill" id="scene-pill">المحطة • لغز الفلوس</span>
+      <span class="timer-pill" id="timer">00 / 60s</span>
+    </header>
+
+    <!-- بطاقة العملية الحسابية (كتبان وسط الطوبيس) -->
+    <section class="math-card" id="math-card">
+      <div class="math-title">شحال شاط من 50 درهم؟</div>
+      <div class="math-eq">50 - (2 × 6 + 2 × 3) = ?</div>
+      <div class="choices">
+        <span class="choice" data-opt="A">A: 38 درهم</span>
+        <span class="choice" data-opt="B">B: 32 درهم</span>
+        <span class="choice" data-opt="C">C: 28 درهم</span>
+      </div>
+    </section>
+
+    <!-- المسرح المتحرك -->
+    <section class="world" id="world">
+      <!-- المشهد 1: المحطة + الطوبيس + الحركة -->
+      <div class="stop-scene" id="stop-scene">
+        <div class="stop-sign">محطة الرباط</div>
+        <div class="skyline">
+          <div class="b b1"></div><div class="b b2"></div><div class="b b3"></div>
+          <div class="b b4"></div><div class="b b5"></div>
+        </div>
+
+        <!-- الطوبيس -->
+        <svg class="bus" id="bus" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="18" width="256" height="72" rx="14" fill="#0f766e" stroke="#5eead4" stroke-width="3"/>
+          <rect x="10" y="56" width="256" height="16" fill="#14b8a6"/>
+          <rect x="24" y="28" width="44" height="24" rx="4" fill="#e0f2fe"/>
+          <rect x="78" y="28" width="44" height="24" rx="4" fill="#e0f2fe"/>
+          <rect x="132" y="28" width="44" height="24" rx="4" fill="#e0f2fe"/>
+          <!-- باب الطوبيس -->
+          <rect id="bus-door" x="188" y="28" width="32" height="58" rx="4" fill="#0b192c" stroke="#5eead4" stroke-width="2"/>
+          <rect x="228" y="28" width="28" height="30" rx="5" fill="#bae6fd"/>
+          <text x="86" y="68" text-anchor="middle" fill="#042f2e" font-size="10" font-weight="800">TOUBISSI L10</text>
+          <circle cx="258" cy="74" r="5" fill="#fde047"/>
+          <g class="wheel"><circle cx="66" cy="92" r="18" fill="#111827" stroke="#94a3b8" stroke-width="3"/><circle cx="66" cy="92" r="7" fill="#cbd5e1"/></g>
+          <g class="wheel"><circle cx="212" cy="92" r="18" fill="#111827" stroke="#94a3b8" stroke-width="3"/><circle cx="212" cy="92" r="7" fill="#cbd5e1"/></g>
+        </svg>
+
+        <div class="road"><div class="dashes" id="dashes"></div></div>
+        <div class="sidewalk"></div>
+
+        <!-- ياسين (صاحب مروان) -->
+        <div class="actor friend-stop" id="friend-stop">
+          <svg viewBox="0 0 180 300" xmlns="http://www.w3.org/2000/svg">
+            <rect x="60" y="210" width="22" height="72" rx="9" fill="#1e293b"/>
+            <rect x="98" y="210" width="22" height="72" rx="9" fill="#1e293b"/>
+            <rect x="50" y="110" width="80" height="114" rx="24" fill="#0f766e"/>
+            <rect x="78" y="110" width="24" height="84" rx="6" fill="#e2e8f0"/>
+            <rect x="32" y="122" width="20" height="68" rx="9" fill="#0f766e"/>
+            <rect x="128" y="122" width="20" height="68" rx="9" fill="#0f766e"/>
+            <ellipse cx="90" cy="60" rx="38" ry="42" fill="#d6a27c"/>
+            <path d="M52 54 Q90 14 128 54 Q116 36 90 36 Q64 36 52 54 Z" fill="#1e293b"/>
+            <circle cx="75" cy="59" r="4" fill="#0f172a"/>
+            <circle cx="105" cy="59" r="4" fill="#0f172a"/>
+            <path d="M79 80 Q90 88 101 80" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- مروان (كيتمشى لجهة الطوبيس وكيقطع ويرجع) -->
+        <div class="actor marouan-stop" id="marouan-stop">
+          <div class="ticket-badge" id="ticket-badge">🎫 2 تذاكر</div>
+          <svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
+            <rect class="leg leg-l" x="66" y="220" width="24" height="76" rx="10" fill="#1e293b"/>
+            <rect class="leg leg-r" x="108" y="220" width="24" height="76" rx="10" fill="#1e293b"/>
+            <rect x="54" y="112" width="90" height="122" rx="26" fill="#0f294a"/>
+            <rect x="82" y="112" width="34" height="100" rx="7" fill="#f8fafc"/>
+            <rect x="36" y="124" width="20" height="70" rx="9" fill="#0f294a"/>
+            <rect x="142" y="124" width="20" height="70" rx="9" fill="#0f294a"/>
+            <ellipse cx="99" cy="60" rx="41" ry="45" fill="#d6a27c"/>
+            <path d="M58 55 Q99 12 140 55 Q128 36 99 36 Q70 36 58 55 Z" fill="#111827"/>
+            <circle cx="83" cy="59" r="4.2" fill="#0f172a"/>
+            <circle cx="115" cy="59" r="4.2" fill="#0f172a"/>
+            <path d="M88 81 Q99 90 110 81" stroke="#0f172a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- المشهد 2: وسط الطوبيس (مروان وياسين كالسين كيتكلمو) -->
+      <div class="inside-scene" id="inside-scene">
+        <div class="bus-windows">
+          <div class="win"></div><div class="win"></div><div class="win"></div>
+        </div>
+        <div class="inside-cast">
+          <div class="seat">
+            <div class="seat-back"></div>
+            <svg class="seated" id="yassin-in" viewBox="0 0 180 230" xmlns="http://www.w3.org/2000/svg">
+              <rect x="46" y="110" width="88" height="110" rx="24" fill="#0f766e"/>
+              <rect x="76" y="110" width="28" height="82" rx="6" fill="#e2e8f0"/>
+              <ellipse cx="90" cy="60" rx="38" ry="42" fill="#d6a27c"/>
+              <path d="M52 54 Q90 14 128 54 Q116 36 90 36 Q64 36 52 54 Z" fill="#1e293b"/>
+              <circle cx="75" cy="59" r="4" fill="#0f172a"/>
+              <circle cx="105" cy="59" r="4" fill="#0f172a"/>
+              <path d="M79 80 Q90 88 101 80" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="seat">
+            <div class="seat-back"></div>
+            <svg class="seated" id="marouan-in" viewBox="0 0 180 230" xmlns="http://www.w3.org/2000/svg">
+              <rect x="44" y="110" width="92" height="110" rx="26" fill="#0f294a"/>
+              <rect x="73" y="110" width="34" height="90" rx="7" fill="#f8fafc"/>
+              <ellipse cx="90" cy="60" rx="40" ry="44" fill="#d6a27c"/>
+              <path d="M50 55 Q90 12 130 55 Q118 36 90 36 Q62 36 50 55 Z" fill="#111827"/>
+              <circle cx="74" cy="59" r="4.2" fill="#0f172a"/>
+              <circle cx="106" cy="59" r="4.2" fill="#0f172a"/>
+              <path d="M79 81 Q90 90 101 81" stroke="#0f172a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="money-note">50 درهم 💵</div>
+      </div>
+    </section>
+
+    <!-- الحوار -->
+    <section class="dialogue">
+      <div class="speaker-tag" id="speaker-tag">مروان</div>
+      <div class="bubble" id="bubble"></div>
+    </section>
+
+    <!-- بطاقة النهاية -->
+    <div class="end-card" id="end-card">
+      <div class="end-badge">الجواب الصحيح</div>
+      <h2>الاختيار B (32 درهم)</h2>
+      <p>التذاكر: 12 + الما: 6 = 18 درهم<br>50 - 18 = 32 درهم</p>
+      <div class="end-cta">شحال خرجات ليك فالتعليقات؟</div>
+    </div>
+
+    <!-- شريط التحكم -->
+    <footer class="controls" id="controls">
+      <span id="step-label">00–12ث: المحطة</span>
+      <div class="btn-group">
+        <button type="button" id="hide-ui">تصوير</button>
+        <button type="button" id="replay">إعادة</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js?v=10"></script>
+</body>
+</html>
