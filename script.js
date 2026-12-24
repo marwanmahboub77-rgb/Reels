@@ -1,4 +1,4 @@
-const TOTAL_SEC = 60;
+const TOTAL_SEC = 45;
 let timers = [];
 let typeTimer = null;
 let tickInterval = null;
@@ -14,7 +14,7 @@ function clearAll() {
   clearInterval(tickInterval);
 }
 
-function typeText(el, text, speed = 30) {
+function typeText(el, text, speed = 28) {
   if (!el) return;
   clearInterval(typeTimer);
   el.textContent = "";
@@ -63,7 +63,6 @@ function runStory() {
   const progress = $("progress");
   const endCard = $("end-card");
 
-  // إعادة التعيين
   mathCard?.classList.remove("show");
   stopScene?.classList.remove("hide");
   insideScene?.classList.remove("show");
@@ -87,72 +86,72 @@ function runStory() {
     if (elapsed >= TOTAL_SEC) clearInterval(tickInterval);
   }, 250);
 
-  // 00–12ث: المحطة ووصول الطوبيس
+  // 00–09ث: وصول الطوبيس
   setSpeaker("marouan");
   typeText(bubble, "ياسين، ها هو الطوبيس جاي… عندّي 50 درهم، بلاتي نقطع لينا!");
-  if (label) label.textContent = "00–12ث: وصول الطوبيس";
+  if (label) label.textContent = "00–09ث: وصول الطوبيس";
   bus?.classList.add("arrive", "moving");
   dashes?.classList.add("run");
   timers.push(setTimeout(() => {
     bus?.classList.remove("moving");
     dashes?.classList.remove("run");
-  }, 2900));
+  }, 2600));
 
-  // 12–18ث: مروان كيتمشى حتى للطوبيس وكيقطع
+  // 09–14ث: مروان كيتمشى للطوبيس وكيقطع
   timers.push(setTimeout(() => {
-    if (label) label.textContent = "12–18ث: مروان كيقطع التذاكر";
+    if (label) label.textContent = "09–14ث: قطع التذاكر";
     marouan?.classList.add("walking", "to-bus");
     typeText(bubble, "عطينا جوج تذاكر بـ 6 دراهم للوحدة و2 قراعي د الما بـ 3 دراهم.");
-  }, 12000));
+  }, 9000));
 
   timers.push(setTimeout(() => {
     marouan?.classList.remove("walking");
     ticket?.classList.add("show");
-  }, 14800));
+  }, 11400));
 
-  // 18–24ث: مروان كيرجع لعند ياسين
+  // 14–19ث: رجع لعند ياسين
   timers.push(setTimeout(() => {
-    if (label) label.textContent = "18–24ث: رجع بالتذاكر";
+    if (label) label.textContent = "14–19ث: رجع بالتذاكر";
     marouan?.classList.remove("to-bus");
     marouan?.classList.add("walking", "back");
     typeText(bubble, "ها هما التذاكر والما، يلاه نطلعو دابا!");
-    timers.push(setTimeout(() => marouan?.classList.remove("walking"), 2600));
-  }, 18000));
+    timers.push(setTimeout(() => marouan?.classList.remove("walking"), 2200));
+  }, 14000));
 
-  // 24–36ث: الدخول لوسط الطوبيس
+  // 19–27ث: وسط الطوبيس
   timers.push(setTimeout(() => {
     if (pill) pill.textContent = "وسط الطوبيس";
-    if (label) label.textContent = "24–36ث: وسط الطوبيس";
+    if (label) label.textContent = "19–27ث: وسط الطوبيس";
     stopScene?.classList.add("hide");
     insideScene?.classList.add("show");
     setSpeaker("yassin");
     typeText(bubble, "بلاتي أ مروان… عطيتي 50 درهم، شحال شاط ليك دابا؟");
-  }, 24000));
+  }, 19000));
 
-  // 36–48ث: طرح العملية والاختيارات
+  // 27–35ث: طرح اللغز
   timers.push(setTimeout(() => {
-    if (label) label.textContent = "36–48ث: لغز الفلوس";
+    if (label) label.textContent = "27–35ث: لغز الفلوس";
     mathCard?.classList.add("show");
     setSpeaker("marouan");
     typeText(bubble, "2 تذاكر بـ 6 دراهم، و2 قراعي بـ 3 دراهم… تلفت! احسبها معايا.");
-  }, 36000));
+  }, 27000));
 
-  // 48–56ث: تحدي التعليقات
+  // 35–42ث: تحدي التعليقات
   timers.push(setTimeout(() => {
-    if (label) label.textContent = "48–56ث: جاوب فالتعليقات";
+    if (label) label.textContent = "35–42ث: جاوب فالتعليقات";
     setSpeaker("yassin");
     typeText(bubble, "واش A (38)، ولا B (32)، ولا C (28)؟ اكتب الجواب فالتعليقات!");
-  }, 48000));
+  }, 35000));
 
-  // 56–60ث: كشف الجواب
+  // 42–45ث: إبراز الجواب وبطاقة النهاية
   timers.push(setTimeout(() => {
     document.querySelector('.choice[data-opt="B"]')?.classList.add("highlight");
-  }, 55500));
+  }, 41500));
 
   timers.push(setTimeout(() => {
     endCard?.classList.add("show");
-    if (label) label.textContent = "57–60ث: الجواب الصحيح";
-  }, 57000));
+    if (label) label.textContent = "43–45ث: الجواب الصحيح";
+  }, 43000));
 }
 
 window.addEventListener("DOMContentLoaded", () => {
